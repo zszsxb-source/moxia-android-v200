@@ -1,0 +1,14 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp" android:height="108dp" android:viewportWidth="108" android:viewportHeight="108">
+    <!-- Cute 2.5D rounded cartoon book & bookmark icon matching Reference Image 3 -->
+    <path android:fillColor="#FFFFFF"
+        android:pathData="M36,28 L72,28 C76.4,28 80,31.6 80,36 L80,72 C80,76.4 76.4,80 72,80 L36,80 C31.6,80 28,76.4 28,72 L28,36 C28,31.6 31.6,28 36,28 Z"/>
+    <path android:fillColor="#E3F2FF"
+        android:pathData="M28,66 L80,66 L80,72 C80,76.4 76.4,80 72,80 L36,80 C31.6,80 28,76.4 28,72 Z"/>
+    <path android:fillColor="#FF7A85"
+        android:pathData="M60,28 L70,28 L70,48 L65,43 L60,48 Z"/>
+    <path android:fillColor="#4A9BFF" android:fillAlpha="0.85"
+        android:pathData="M38,44 L54,44 C55.1,44 56,44.9 56,46 C56,47.1 55.1,48 54,48 L38,48 C36.9,48 36,47.1 36,46 C36,44.9 36.9,44 38,44 Z"/>
+    <path android:fillColor="#4A9BFF" android:fillAlpha="0.55"
+        android:pathData="M38,54 L66,54 C67.1,54 68,54.9 68,56 C68,57.1 67.1,58 66,58 L38,58 C36.9,58 36,57.1 36,56 C36,54.9 36.9,54 38,54 Z"/>
+</vector>

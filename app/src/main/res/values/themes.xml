@@ -1,0 +1,9 @@
+<resources>
+    <style name="Theme.Moxia" parent="Theme.AppCompat.Light.NoActionBar">
+        <item name="android:windowBackground">@color/moxia_bg</item>
+        <item name="android:statusBarColor">@android:color/transparent</item>
+        <item name="android:navigationBarColor">@android:color/transparent</item>
+        <item name="android:windowLayoutInDisplayCutoutMode">shortEdges</item>
+    </style>
+    <color name="moxia_bg">#F3F5FA</color>
+</resources>
