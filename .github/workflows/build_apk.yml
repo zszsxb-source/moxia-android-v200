@@ -1,0 +1,51 @@
+name: Build & Release Moxia Android APK
+
+on:
+  push:
+    branches: [ main, master ]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Set up JDK 17
+        uses: actions/setup-java@v4
+        with:
+          java-version: '17'
+          distribution: 'temurin'
+
+      - name: Setup Gradle
+        uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.7'
+
+      - name: Build APK (Fixed Signature for Overwrite Upgrade)
+        run: gradle assembleDebug
+
+      - name: Extract Version & Prepare Release APK
+        id: ver
+        run: |
+          VER=$(grep -oP 'versionCode\s*=\s*\K\d+' app/build.gradle.kts | head -n 1)
+          echo "code=$VER" >> "$GITHUB_OUTPUT"
+          cp app/build/outputs/apk/debug/app-debug.apk "Moxia-Android-v${VER}.apk"
+          ls -lh "Moxia-Android-v${VER}.apk"
+
+      - name: Upload APK Artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: Moxia-Android-v${{ steps.ver.outputs.code }}-APK
+          path: Moxia-Android-v${{ steps.ver.outputs.code }}.apk
+
+      - name: Publish GitHub Release (For In-App Auto-Update)
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          TAG="v${{ steps.ver.outputs.code }}"
+          gh release create "$TAG" "Moxia-Android-${TAG}.apk" --title "墨匣 Android ${TAG}" --notes "固定签名构建，支持应用内一键下载并免卸载覆盖安装（本地数据零丢失）。" --clobber || true
